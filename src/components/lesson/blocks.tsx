@@ -215,7 +215,7 @@ function Callout({ tone, title, text }: { tone: "key" | "tip" | "warn" | "quote"
   if (tone === "quote") {
     return (
       <figure className="relative rounded-[22px] border border-white/[0.06] bg-gradient-to-br from-white/[0.05] to-transparent px-6 py-6 md:px-8">
-        <Quote className="absolute left-5 top-5 h-5 w-5 text-white/15" />
+        <Quote className="absolute left-5 top-5 h-5 w-5 text-amber-200/90" />
         <blockquote className="prose-lesson pl-8 font-serif text-[22px] italic leading-snug text-white/90 md:text-[25px]">
           <RichText text={text} />
         </blockquote>
@@ -224,17 +224,17 @@ function Callout({ tone, title, text }: { tone: "key" | "tip" | "warn" | "quote"
     );
   }
   const meta = {
-    key: { icon: KeyRound, label: "Key idea", cls: "border-white/[0.16] bg-white/[0.055]" },
-    tip: { icon: Lightbulb, label: "Tip", cls: "border-white/[0.08] bg-white/[0.025]" },
-    warn: { icon: AlertTriangle, label: "Watch out", cls: "border-warn/25 bg-warn/[0.05]" },
+    key: { icon: KeyRound, label: "Key idea", cls: "border-sky-300/35 bg-sky-400/12", iconCls: "text-sky-300", labelCls: "text-sky-200" },
+    tip: { icon: Lightbulb, label: "Tip", cls: "border-amber-300/35 bg-amber-400/12", iconCls: "text-amber-300", labelCls: "text-amber-200" },
+    warn: { icon: AlertTriangle, label: "Watch out", cls: "border-warn/40 bg-warn/10", iconCls: "text-warn", labelCls: "text-warn" },
   }[tone];
   const Icon = meta.icon;
   return (
     <div className={cn("relative flex gap-3.5 overflow-hidden rounded-[20px] border p-5", meta.cls)}>
-      {tone === "key" && <div aria-hidden className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-white via-white/60 to-white/10" />}
-      <Icon className={cn("mt-0.5 h-[18px] w-[18px] shrink-0", tone === "warn" ? "text-warn" : "text-white")} />
+      {tone === "key" && <div aria-hidden className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-sky-200 via-sky-300/70 to-sky-400/10" />}
+      <Icon className={cn("mt-0.5 h-[18px] w-[18px] shrink-0", meta.iconCls)} strokeWidth={2.2} />
       <div>
-        <div className={cn("text-[11px] font-medium uppercase tracking-[0.16em]", tone === "warn" ? "text-warn/80" : "text-white/50")}>
+        <div className={cn("text-[11px] font-medium uppercase tracking-[0.16em]", meta.labelCls)}>
           {title ?? meta.label}
         </div>
         <div className="prose-lesson mt-1.5 text-[15px] leading-relaxed text-white/80">

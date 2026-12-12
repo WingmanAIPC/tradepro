@@ -76,7 +76,8 @@ export function LevelTrainer() {
             transition={{ duration: 0.5, ease }}
           >
             <Intro
-              icon={<Crosshair className="h-6 w-6" />}
+              icon={<Crosshair className="h-6 w-6" strokeWidth={2.2} />}
+              accent="rose"
               eyebrow="Level spotter"
               title={
                 <>

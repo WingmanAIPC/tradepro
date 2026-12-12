@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { ACCENTS, IconWell, accentForTitle } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export function WidgetFrame({
@@ -19,6 +20,7 @@ export function WidgetFrame({
   className?: string;
   actions?: ReactNode;
 }) {
+  const tone = ACCENTS[accentForTitle(title)];
   return (
     <div
       className={cn(
@@ -29,12 +31,16 @@ export function WidgetFrame({
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
       <div className="mb-5 flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          {icon && <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-white">{icon}</span>}
+          {icon && (
+            <IconWell accent={accentForTitle(title)} className="h-9 w-9">
+              {icon}
+            </IconWell>
+          )}
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-white/40">
+            <div className={cn("flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em]", tone.text)}>
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+                <span className={cn("absolute inline-flex h-full w-full animate-ping rounded-full opacity-70", tone.dot)} />
+                <span className={cn("relative inline-flex h-1.5 w-1.5 rounded-full", tone.dot)} />
               </span>
               Interactive
             </div>

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Award, Sparkles, TrendingUp, Info, X } from "lucide-react";
+import { ACCENTS } from "@/components/ui/icons";
 import { useEffect, type ReactNode } from "react";
 import { useStore } from "@/lib/store";
 
@@ -34,6 +35,7 @@ function Toaster() {
       <AnimatePresence initial={false}>
         {toasts.map((t) => {
           const Icon = t.kind === "achievement" ? Award : t.kind === "level" ? TrendingUp : t.kind === "xp" ? Sparkles : Info;
+          const tone = t.kind === "achievement" ? ACCENTS.amber : t.kind === "level" ? ACCENTS.lime : t.kind === "xp" ? ACCENTS.violet : ACCENTS.sky;
           const big = t.kind === "achievement" || t.kind === "level";
           return (
             <motion.div
@@ -47,8 +49,8 @@ function Toaster() {
                 big ? "border-white/25 bg-white text-black" : "border-white/10 bg-[#111]/90 text-white"
               }`}
             >
-              <span className={`grid h-8 w-8 place-items-center rounded-xl ${big ? "bg-black text-white" : "bg-white/[0.07] text-white"}`}>
-                <Icon className="h-4 w-4" />
+              <span className={`grid h-8 w-8 place-items-center rounded-xl border ${big ? `bg-black/5 ${tone.onLight} border-black/10` : tone.well}`}>
+                <Icon className="h-4 w-4" strokeWidth={2.2} />
               </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-[13px] font-medium">

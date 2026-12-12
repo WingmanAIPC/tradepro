@@ -188,12 +188,6 @@ export const mindset: Lesson[] = [
         title: "Run the checklist",
         blocks: [
           { kind: "widget", widget: "pre-trade" },
-          {
-            kind: "practice",
-            label: "Open the Journal",
-            href: "/journal",
-            text: "The same checklist lives in the Journal so you can attach it to every trade you log.",
-          },
         ],
       },
     ],
@@ -280,12 +274,6 @@ export const mindset: Lesson[] = [
               { title: "Find the pattern", text: "Which setups pay? Which habits cost you?" },
               { title: "Write next week's outlook", text: "Key levels and scenarios for the markets on your watchlist." },
             ],
-          },
-          {
-            kind: "practice",
-            label: "Start your journal",
-            href: "/journal",
-            text: "Log practice trades from the Replay tool, or plans for live charts. Your stats update automatically.",
           },
         ],
       },

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ClipboardCheck, FileText, Plus, ShieldCheck, X } from "lucide-react";
 import { useState } from "react";
@@ -301,11 +300,7 @@ export function PlanBuilder() {
                   exit={{ opacity: 0 }}
                   className="flex items-center gap-1.5 text-[13px] text-white/70"
                 >
-                  <Check className="h-4 w-4" /> Saved. Find it any time in{" "}
-                  <Link href="/journal" className="underline underline-offset-4">
-                    Journal
-                  </Link>
-                  .
+                  <Check className="h-4 w-4 text-emerald-300" /> Saved on this device.
                 </motion.span>
               )}
             </AnimatePresence>

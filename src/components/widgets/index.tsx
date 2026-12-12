@@ -2,7 +2,7 @@
 
 import type { ComponentType } from "react";
 import type { WidgetId } from "@/lib/curriculum/types";
-import { DrawdownSim, Expectancy, LeverageSim, PipCalculator, PivotCalculator, PositionSize, RRVisualizer } from "./calculators";
+import { DrawdownSim, Expectancy, LeverageSim, PipCalculator, PivotCalculator, RRVisualizer } from "./calculators";
 import { PlanBuilder, PreTrade } from "./planning";
 import { CandleBuilder, ConfluenceMeter, EmaExplorer, SrSpotter, TimeframeZoom } from "./visual";
 
@@ -14,7 +14,6 @@ export const WIDGETS: Record<WidgetId, ComponentType> = {
   "drawdown-sim": DrawdownSim,
   "rr-visualizer": RRVisualizer,
   expectancy: Expectancy,
-  "position-size": PositionSize,
   "leverage-sim": LeverageSim,
   "pivot-calculator": PivotCalculator,
   "confluence-meter": ConfluenceMeter,

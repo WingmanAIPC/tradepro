@@ -170,7 +170,7 @@ export function ChartsView() {
             onClick={() => toggleWatch(symbol)}
             className={cn(
               "grid h-10 w-10 place-items-center rounded-full border transition-colors",
-              starred ? "border-white bg-white text-black" : "border-white/10 text-white/50 hover:text-white",
+              starred ? "border-amber-300/50 bg-amber-400/15 text-amber-200 shadow-[0_0_18px_-6px_rgba(252,211,77,0.8)]" : "border-white/15 text-white/70 hover:border-white/40 hover:text-white",
             )}
             aria-label={starred ? "Remove from watchlist" : "Add to watchlist"}
           >

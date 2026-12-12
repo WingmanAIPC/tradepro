@@ -3,16 +3,16 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Accent, PageHeader, Segmented } from "@/components/ui/primitives";
-import { DrawdownSim, Expectancy, LeverageSim, PipCalculator, PivotCalculator, PositionSize, RRVisualizer } from "@/components/widgets/calculators";
+import { DrawdownSim, Expectancy, LeverageSim, PipCalculator, PivotCalculator, RRVisualizer } from "@/components/widgets/calculators";
 import { CandleBuilder, ConfluenceMeter, EmaExplorer, TimeframeZoom } from "@/components/widgets/visual";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 const GROUPS = {
-  risk: { label: "Risk", note: "Size every position so a loss is a small, planned cost.", tools: [PositionSize, RRVisualizer, Expectancy, DrawdownSim] },
-  forex: { label: "Forex", note: "Pips, lots and leverage, the mechanics of currency trading.", tools: [PipCalculator, LeverageSim] },
-  levels: { label: "Levels", note: "Find where price is likely to react, and how many reasons agree.", tools: [PivotCalculator, ConfluenceMeter] },
-  explore: { label: "Explore", note: "Play with candles, averages and timeframes to build intuition.", tools: [CandleBuilder, EmaExplorer, TimeframeZoom] },
+  risk: { label: "Risk", tools: [RRVisualizer, Expectancy, DrawdownSim] },
+  forex: { label: "Forex", tools: [PipCalculator, LeverageSim] },
+  levels: { label: "Levels", tools: [PivotCalculator, ConfluenceMeter] },
+  explore: { label: "Explore", tools: [CandleBuilder, EmaExplorer, TimeframeZoom] },
 } as const;
 
 type GroupId = keyof typeof GROUPS;
@@ -29,7 +29,6 @@ export function ToolsView() {
             Do the <Accent>math</Accent> first
           </>
         }
-        description="Every calculator from the lessons, in one place. Run the numbers before every trade."
         actions={
           <Segmented
             id="tools-group"
@@ -47,7 +46,6 @@ export function ToolsView() {
           exit={{ opacity: 0, y: -8, filter: "blur(6px)" }}
           transition={{ duration: 0.45, ease }}
         >
-          <p className="mb-5 text-[14px] text-white/50">{g.note}</p>
           <div className="grid gap-5 xl:grid-cols-2">
             {g.tools.map((Tool, i) => (
               <motion.div

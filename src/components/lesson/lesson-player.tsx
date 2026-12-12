@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, Clock, Lock, Map as MapIcon, RotateCcw, Sparkles, Unlock, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Button, LinkButton } from "@/components/ui/button";
-import { TRACK_ICONS } from "@/components/ui/icons";
+import { IconWell, TRACK_ACCENT, TRACK_ICONS, trackAccent } from "@/components/ui/icons";
 import { AnimatedNumber, ProgressRing } from "@/components/ui/primitives";
 import { LESSON_BY_ID, TRACK_BY_ID, isUnlocked, missingPrereqs, newlyUnlocked, recommendedNext, type FigureId, type Lesson } from "@/lib/curriculum";
 import { shuffled } from "@/lib/curriculum/quiz";
@@ -98,8 +98,8 @@ export function LessonPlayer({ id }: { id: string }) {
         <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
           <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.07 } } }}>
             <motion.div variants={fade} className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[12px] text-white/75">
-                <TrackIcon className="h-3.5 w-3.5" /> {track.title}
+              <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px]", trackAccent(track.icon).chip)}>
+                <TrackIcon className="h-3.5 w-3.5" strokeWidth={2.2} /> {track.title}
               </span>
               <span className="text-[12px] text-white/35">{lesson.ref}</span>
             </motion.div>
@@ -220,7 +220,7 @@ export function LessonPlayer({ id }: { id: string }) {
 
   return (
     <div className="relative">
-      <div className="sticky top-14 z-30 -mx-4 mb-8 border-b border-white/[0.06] bg-[#050505]/75 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:top-0 lg:-mx-10 lg:px-10">
+      <div className="sticky top-14 z-30 -mx-4 mb-8 border-b border-white/[0.06] bg-[#020202]/75 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:top-0 lg:-mx-10 lg:px-10">
         <div className="flex items-center gap-4">
           <button
             onClick={() => go("intro")}
@@ -380,7 +380,7 @@ function LockedPanel({ missing, onFreeRoam }: { missing: Lesson[]; onFreeRoam: (
               href={`/learn/${m.id}`}
               className="group flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-black/20 px-3.5 py-3 transition-colors hover:border-white/25"
             >
-              <Icon className="h-4 w-4 text-white/50" />
+              <Icon className={cn("h-4 w-4", trackAccent(TRACK_BY_ID[m.track].icon).text)} strokeWidth={2.2} />
               <span className="flex-1 text-[14px] text-white/85">{m.title}</span>
               <span className="text-[12px] text-white/35">{m.minutes} min</span>
               <ArrowRight className="h-4 w-4 text-white/30 transition-transform group-hover:translate-x-0.5 group-hover:text-white" />
@@ -655,9 +655,9 @@ function Completion({ lesson, result, onReview, onRetry }: { lesson: Lesson; res
                     href={`/learn/${l.id}`}
                     className="group flex items-center gap-3 rounded-[20px] border border-white/[0.1] bg-white/[0.03] p-4 transition-colors hover:border-white/30 hover:bg-white/[0.06]"
                   >
-                    <span className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
-                      <Icon className="h-4.5 w-4.5" />
-                    </span>
+                    <IconWell accent={TRACK_ACCENT[TRACK_BY_ID[l.track].icon]}>
+                      <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
+                    </IconWell>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[14.5px] text-white">{l.title}</span>
                       <span className="block text-[12px] text-white/40">

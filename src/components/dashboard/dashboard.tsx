@@ -8,7 +8,7 @@ import { Sparkline } from "@/components/charts/sparkline";
 import { AmbientChart } from "@/components/ui/ambient-chart";
 import { LinkButton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ACHIEVEMENT_ICONS, TRACK_ICONS } from "@/components/ui/icons";
+import { ACHIEVEMENT_ACCENT, ACHIEVEMENT_ICONS, ACCENTS, IconWell, TRACK_ACCENT, TRACK_ICONS, trackAccent, type AccentName } from "@/components/ui/icons";
 import { Accent, AnimatedNumber, ProgressRing } from "@/components/ui/primitives";
 import { useNow, useToday } from "@/lib/hooks";
 import { LESSONS, LESSONS_BY_TRACK, TOTAL_MINUTES, TRACKS, TRACK_BY_ID, availableLessons, recommendedNext } from "@/lib/curriculum";
@@ -70,15 +70,15 @@ export function Dashboard() {
               <Accent>.</Accent>
             )}
           </h1>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/50">
-            {!hydrated
-              ? "Loading your progress…"
-              : completed.size === 0
-                ? "Your journey into reading the market starts here. Pick a path below or follow the recommended lesson."
+          {(!hydrated || completed.size > 0) && (
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/70">
+              {!hydrated
+                ? "Loading your progress…"
                 : allDone
-                  ? "You've completed the whole program. Keep sharpening in the practice arena and live charts."
+                  ? "You've completed the whole program. Keep sharpening in the practice arena and on the live charts."
                   : `${completed.size} of ${LESSONS.length} lessons done. Keep the streak alive.`}
-          </p>
+            </p>
+          )}
         </div>
         {hydrated && !name && <NamePrompt />}
       </motion.div>
@@ -88,7 +88,7 @@ export function Dashboard() {
         <motion.div variants={item} className="xl:col-span-8">
           <Card className="relative h-full min-h-[300px] overflow-hidden p-0">
             <AmbientChart className="absolute inset-0 h-full w-full opacity-[0.22]" bars={70} seed={hydrated ? 5 + completed.size : 5} />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#070707] via-[#070707]/85 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#020202] via-[#020202]/88 to-transparent" />
             <div className="relative flex h-full flex-col justify-between gap-8 p-6 md:p-8">
               {!hydrated ? (
                 <div className="space-y-3">
@@ -104,7 +104,7 @@ export function Dashboard() {
                   <div className="mt-3 text-[34px] font-medium leading-tight tracking-[-0.035em]">
                     Certified <Accent>market reader</Accent>
                   </div>
-                  <p className="mt-2 max-w-md text-[14.5px] text-white/55">Review any lesson, run replays, and keep your journal going.</p>
+                  <p className="mt-2 max-w-md text-[14.5px] text-white/70">Review any lesson, then keep drilling in practice and on the live charts.</p>
                 </div>
               )}
               <div className="flex flex-wrap items-center gap-3">
@@ -146,7 +146,7 @@ export function Dashboard() {
                   label="Streak"
                   value={
                     <span className="flex items-center gap-1">
-                      <Flame className={cn("h-4 w-4", streak ? "text-white" : "text-white/25")} />
+                      <Flame className={cn("h-4 w-4", streak ? "text-amber-300" : "text-white/25")} />
                       {hydrated ? streak : 0}
                     </span>
                   }
@@ -182,7 +182,7 @@ export function Dashboard() {
                 className="group relative overflow-hidden rounded-[20px] border border-white/[0.07] bg-white/[0.02] p-4 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
               >
                 <div className="flex items-center justify-between">
-                  <Icon className={cn("h-4 w-4", pct === 1 ? "text-white" : "text-white/50")} />
+                  <Icon className={cn("h-4 w-4", trackAccent(t.icon).text)} strokeWidth={2.2} />
                   <span className="font-mono text-[11px] text-white/35">
                     {n}/{list.length}
                   </span>
@@ -190,7 +190,7 @@ export function Dashboard() {
                 <div className="mt-4 text-[13px] font-medium leading-tight text-white">{t.title}</div>
                 <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/[0.07]">
                   <motion.div
-                    className="h-full rounded-full bg-white"
+                    className={cn("h-full rounded-full", trackAccent(t.icon).dot)}
                     initial={{ width: 0 }}
                     animate={{ width: `${pct * 100}%` }}
                     transition={{ duration: 1.1, delay: 0.3 + i * 0.05, ease }}
@@ -300,7 +300,7 @@ function ContinueBlock({ id, step }: { id: string; step: number }) {
         {step > 0 ? "Pick up where you left off" : "Recommended next"}
       </div>
       <div className="mt-3 flex items-center gap-2 text-[13px] text-white/60">
-        <Icon className="h-4 w-4" /> {t.title}
+        <Icon className={cn("h-4 w-4", trackAccent(t.icon).text)} strokeWidth={2.2} /> {t.title}
       </div>
       <h2 className="mt-2 text-[32px] font-medium leading-[1.05] tracking-[-0.035em] md:text-[40px]">{lesson.title}</h2>
       <p className="mt-2 max-w-lg font-serif text-[19px] italic text-white/55">{lesson.subtitle}</p>
@@ -381,9 +381,9 @@ function ChooseYourPath() {
                   className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/[0.06] blur-2xl transition-opacity duration-500 group-hover:opacity-100"
                 />
                 <div className="flex items-center justify-between">
-                  <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
-                    <Icon className="h-4 w-4" />
-                  </span>
+                  <IconWell accent={TRACK_ACCENT[t.icon]} className="h-9 w-9">
+                    <Icon className="h-4 w-4" strokeWidth={2.2} />
+                  </IconWell>
                   <span className="text-[11px] text-white/40">{started.has(l.id) ? "In progress" : `${l.minutes} min`}</span>
                 </div>
                 <div>
@@ -461,6 +461,7 @@ function PracticeCard() {
     {
       href: "/practice/replay",
       icon: History,
+      accent: "cyan" as AccentName,
       title: "Replay trainer",
       text: "Trade real history bar by bar",
       stat:
@@ -471,6 +472,7 @@ function PracticeCard() {
     {
       href: "/practice/patterns",
       icon: ScanSearch,
+      accent: "violet" as AccentName,
       title: "Pattern trainer",
       text: "Name the candle or chart pattern",
       stat: hydrated && practice.patterns.rounds ? `Best ${practice.patterns.best}/10` : "Not played yet",
@@ -478,6 +480,7 @@ function PracticeCard() {
     {
       href: "/practice/levels",
       icon: Crosshair,
+      accent: "rose" as AccentName,
       title: "Level spotter",
       text: "Find support & resistance fast",
       stat: hydrated && practice.levels.rounds ? `Best ${practice.levels.best}` : "Not played yet",
@@ -493,9 +496,9 @@ function PracticeCard() {
             href={g.href}
             className="group flex items-center gap-3.5 rounded-2xl border border-white/[0.06] bg-white/[0.015] p-3.5 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
           >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-black transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-105">
-              <g.icon className="h-4.5 w-4.5" />
-            </span>
+            <IconWell accent={g.accent} className="transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-105">
+              <g.icon className="h-4.5 w-4.5" strokeWidth={2.2} />
+            </IconWell>
             <span className="min-w-0 flex-1">
               <span className="block text-[14px] text-white">{g.title}</span>
               <span className="block text-[12px] text-white/40">{g.text}</span>
@@ -529,8 +532,8 @@ function AchievementsCard() {
               className={cn(
                 "group relative grid aspect-square place-items-center rounded-2xl border transition-colors",
                 on
-                  ? "border-white/40 bg-white text-black shadow-[0_8px_30px_-10px_rgba(255,255,255,0.5)]"
-                  : "border-white/[0.06] bg-white/[0.015] text-white/20",
+                  ? ACCENTS[ACHIEVEMENT_ACCENT[a.icon] ?? "amber"].well
+                  : "border-white/[0.06] bg-white/[0.015] text-white/25",
               )}
             >
               {on ? <Icon className="h-5 w-5" /> : <Lock className="h-3.5 w-3.5" />}
@@ -547,7 +550,7 @@ function Wisdom({ today }: { today: string | null }) {
   const w = WISDOM[idx];
   return (
     <Card className="relative h-full overflow-hidden p-6">
-      <Quote className="h-6 w-6 text-white/15" />
+      <Quote className="h-6 w-6 text-amber-200/80" />
       <AnimatePresence mode="wait">
         <motion.blockquote
           key={idx}

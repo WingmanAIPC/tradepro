@@ -2,13 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, CornerDownLeft, Lock, Palette, Search, Unlock } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, CandlestickChart, CornerDownLeft, Gamepad2, LayoutGrid, Lock, Map as MapIcon, Palette, Search, Settings, Unlock } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LESSONS, TRACK_BY_ID, isUnlocked } from "@/lib/curriculum";
 import { progressSets, useStore } from "@/lib/store";
 import { lockApp } from "@/lib/session";
 import { cn } from "@/lib/utils";
-import { TRACK_ICONS } from "@/components/ui/icons";
+import { ACCENTS, TRACK_ACCENT, TRACK_ICONS, type AccentName } from "@/components/ui/icons";
 import { Kbd } from "@/components/ui/primitives";
 
 type Item = {
@@ -22,18 +22,17 @@ type Item = {
   locked?: boolean;
 };
 
-const PAGES = [
-  { href: "/", label: "Dashboard", k: "home overview" },
-  { href: "/map", label: "Learning Map", k: "skill tree lessons path" },
-  { href: "/charts", label: "Live Charts", k: "candlestick stocks crypto forex realtime" },
-  { href: "/practice", label: "Practice Arena", k: "games drills" },
-  { href: "/practice/replay", label: "Replay Trainer", k: "backtest paper trading bar by bar" },
-  { href: "/practice/patterns", label: "Pattern Trainer", k: "candles quiz game" },
-  { href: "/practice/levels", label: "Level Spotter", k: "support resistance game" },
-  { href: "/tools", label: "Calculators", k: "position size risk reward pivot pip" },
-  { href: "/journal", label: "Trade Journal", k: "log checklist pros cons" },
-  { href: "/glossary", label: "Glossary", k: "terms definitions" },
-  { href: "/settings", label: "Settings & Progress", k: "achievements export reset candles" },
+const PAGES: { href: string; label: string; k: string; icon: typeof LayoutGrid; accent: AccentName }[] = [
+  { href: "/", label: "Dashboard", k: "home overview", icon: LayoutGrid, accent: "sky" },
+  { href: "/map", label: "Learning Map", k: "skill tree lessons path", icon: MapIcon, accent: "violet" },
+  { href: "/charts", label: "Live Charts", k: "candlestick stocks crypto forex realtime", icon: CandlestickChart, accent: "emerald" },
+  { href: "/practice", label: "Practice Arena", k: "games drills", icon: Gamepad2, accent: "amber" },
+  { href: "/practice/replay", label: "Replay Trainer", k: "backtest paper trading bar by bar", icon: Gamepad2, accent: "cyan" },
+  { href: "/practice/patterns", label: "Pattern Trainer", k: "candles quiz game", icon: Gamepad2, accent: "violet" },
+  { href: "/practice/levels", label: "Level Spotter", k: "support resistance game", icon: Gamepad2, accent: "rose" },
+  { href: "/tools", label: "Calculators", k: "risk reward pivot pip expectancy leverage", icon: Calculator, accent: "cyan" },
+  { href: "/glossary", label: "Glossary", k: "terms definitions", icon: BookOpen, accent: "rose" },
+  { href: "/settings", label: "Settings & Progress", k: "achievements export reset candles", icon: Settings, accent: "fuchsia" },
 ];
 
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -53,14 +52,18 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       router.push(href);
     };
     const all: Item[] = [
-      ...PAGES.map((p) => ({
-        id: `p:${p.href}`,
-        group: "Pages" as const,
-        label: p.label,
-        hint: p.href,
-        keywords: `${p.label} ${p.k}`,
-        run: go(p.href),
-      })),
+      ...PAGES.map((p) => {
+        const Icon = p.icon;
+        return {
+          id: `p:${p.href}`,
+          group: "Pages" as const,
+          label: p.label,
+          hint: p.href,
+          keywords: `${p.label} ${p.k}`,
+          run: go(p.href),
+          icon: <Icon className={cn("h-4 w-4", ACCENTS[p.accent].text)} strokeWidth={2.2} />,
+        };
+      }),
       ...LESSONS.map((l) => {
         const Icon = TRACK_ICONS[TRACK_BY_ID[l.track].icon];
         return {
@@ -70,7 +73,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           hint: completed.has(l.id) ? "Completed" : TRACK_BY_ID[l.track].title,
           keywords: `${l.title} ${l.subtitle} ${TRACK_BY_ID[l.track].title} ${l.objectives.join(" ")}`,
           run: go(`/learn/${l.id}`),
-          icon: <Icon className="h-4 w-4" />,
+          icon: <Icon className={cn("h-4 w-4", ACCENTS[TRACK_ACCENT[TRACK_BY_ID[l.track].icon]].text)} strokeWidth={2.2} />,
           locked: !isUnlocked(l.id, completed, settings.unlockAll),
         };
       }),
@@ -80,7 +83,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         label: settings.candleStyle === "color" ? "Switch to monochrome candles" : "Switch to green/red candles",
         keywords: "candles color monochrome theme",
         run: () => setSettings({ candleStyle: settings.candleStyle === "color" ? "mono" : "color" }),
-        icon: <Palette className="h-4 w-4" />,
+        icon: <Palette className={cn("h-4 w-4", ACCENTS.amber.text)} strokeWidth={2.2} />,
       },
       {
         id: "a:unlock",
@@ -88,7 +91,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         label: settings.unlockAll ? "Turn off free-roam mode" : "Free-roam: unlock every lesson",
         keywords: "unlock all lessons free roam explore",
         run: () => setSettings({ unlockAll: !settings.unlockAll }),
-        icon: <Unlock className="h-4 w-4" />,
+        icon: <Unlock className={cn("h-4 w-4", ACCENTS.emerald.text)} strokeWidth={2.2} />,
       },
       {
         id: "a:lock",
@@ -96,7 +99,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         label: "Lock TradePro",
         keywords: "logout sign out lock",
         run: lockApp,
-        icon: <Lock className="h-4 w-4" />,
+        icon: <Lock className={cn("h-4 w-4", ACCENTS.rose.text)} strokeWidth={2.2} />,
       },
     ];
     const q = query.trim().toLowerCase();
@@ -201,7 +204,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                           transition={{ type: "spring", stiffness: 520, damping: 40 }}
                         />
                       )}
-                      <span className={cn("relative grid h-7 w-7 place-items-center rounded-lg", active ? "bg-black/10" : "bg-white/[0.05]")}>
+                      <span className={cn("relative grid h-7 w-7 place-items-center rounded-lg", active ? "bg-black/10 [&_svg]:text-black" : "bg-white/[0.06]")}>
                         {item.icon ?? <ArrowRight className="h-4 w-4" />}
                       </span>
                       <span className="relative flex-1 truncate">{item.label}</span>

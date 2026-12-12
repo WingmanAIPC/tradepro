@@ -5,7 +5,7 @@ import { Award, Check, Download, Lock, LogOut, RotateCcw, Upload } from "lucide-
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ACHIEVEMENT_ICONS } from "@/components/ui/icons";
+import { ACHIEVEMENT_ACCENT, ACHIEVEMENT_ICONS, ACCENTS } from "@/components/ui/icons";
 import { Accent, PageHeader, ProgressBar } from "@/components/ui/primitives";
 import { ACHIEVEMENTS, LEVELS, levelFor, useHydrated, useStore } from "@/lib/store";
 import { lockApp } from "@/lib/session";
@@ -54,7 +54,6 @@ export function SettingsView() {
             Make it <Accent>yours</Accent>
           </>
         }
-        description="Progress is saved in this browser. Export a backup to move it to another device."
       />
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -149,8 +148,8 @@ export function SettingsView() {
               >
                 <span
                   className={cn(
-                    "grid h-11 w-11 shrink-0 place-items-center rounded-xl",
-                    at ? "bg-white text-black shadow-[0_8px_30px_-10px_rgba(255,255,255,0.6)]" : "border border-white/[0.08] text-white/20",
+                    "grid h-11 w-11 shrink-0 place-items-center rounded-xl border",
+                    at ? ACCENTS[ACHIEVEMENT_ACCENT[a.icon] ?? "amber"].well : "border border-white/[0.08] text-white/25",
                   )}
                 >
                   {at ? <Icon className="h-5 w-5" /> : <Lock className="h-4 w-4" />}
@@ -197,7 +196,7 @@ export function SettingsView() {
         <Card className="p-6">
           <SectionTitle>Your data</SectionTitle>
           <p className="mt-2 text-[13.5px] leading-relaxed text-white/50">
-            Everything lives in this browser&apos;s storage. Download a backup to move your progress, journal and plan to another device.
+            Everything lives in this browser&apos;s storage. Download a backup to move your progress and plan to another device.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Button variant="secondary" icon={<Download className="h-4 w-4" />} onClick={download} disabled={!hydrated}>
@@ -220,7 +219,7 @@ export function SettingsView() {
           </div>
           <div className="mt-6 rounded-2xl border border-down/20 bg-down/[0.04] p-4">
             <div className="text-[13.5px] text-white">Reset all progress</div>
-            <div className="text-[12px] text-white/45">Deletes lessons, XP, achievements, journal and plan from this browser. This can&apos;t be undone.</div>
+            <div className="text-[12px] text-white/55">Deletes lessons, XP, achievements and your plan from this browser. This can&apos;t be undone.</div>
             <div className="mt-3 flex gap-2">
               {confirmReset ? (
                 <>

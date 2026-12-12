@@ -97,7 +97,7 @@ export default function LoginPage() {
               status === "error" && "border-down/40",
             )}
           >
-            <LockKeyhole className="h-4 w-4 shrink-0 text-white/40" />
+            <LockKeyhole className="h-4 w-4 shrink-0 text-sky-300" strokeWidth={2.2} />
             <input
               ref={inputRef}
               type={show ? "text" : "password"}

@@ -353,9 +353,9 @@ export function ReplayTrainer() {
                       initial={{ scale: 0.7, rotate: -8 }}
                       animate={{ scale: 1, rotate: 0 }}
                       transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                      className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-white text-black shadow-[0_20px_60px_-15px_rgba(255,255,255,0.6)]"
+                      className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-cyan-300/50 bg-cyan-400/20 text-cyan-200 shadow-[0_0_22px_-8px_rgba(103,232,249,0.9)]"
                     >
-                      <History className="h-6 w-6" />
+                      <History className="h-6 w-6" strokeWidth={2.2} />
                     </motion.div>
                     <h2 className="mt-5 text-[26px] font-medium tracking-[-0.03em]">Trade the past, bar by bar</h2>
                     <p className="mt-2 text-[14px] leading-relaxed text-white/55">

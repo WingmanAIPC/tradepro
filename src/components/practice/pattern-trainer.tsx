@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ChartSvg } from "@/components/lesson/figure";
 import { OptionButton } from "@/components/lesson/blocks";
 import { Button, LinkButton } from "@/components/ui/button";
+import { ACCENTS, type AccentName } from "@/components/ui/icons";
 import { Accent, AnimatedNumber, ProgressRing } from "@/components/ui/primitives";
 import { LESSON_BY_ID } from "@/lib/curriculum";
 import { PATTERNS, makePatternRound, type PatternRound } from "@/lib/practice/generators";
@@ -86,7 +87,8 @@ export function PatternTrainer() {
             transition={{ duration: 0.5, ease }}
           >
             <Intro
-              icon={<ScanSearch className="h-6 w-6" />}
+              icon={<ScanSearch className="h-6 w-6" strokeWidth={2.2} />}
+              accent="violet"
               eyebrow="Pattern trainer"
               title={
                 <>
@@ -235,6 +237,7 @@ export function PatternTrainer() {
 
 export function Intro({
   icon,
+  accent = "violet",
   eyebrow,
   title,
   text,
@@ -244,6 +247,7 @@ export function Intro({
   children,
 }: {
   icon: React.ReactNode;
+  accent?: AccentName;
   eyebrow: string;
   title: React.ReactNode;
   text: string;
@@ -259,7 +263,7 @@ export function Intro({
         initial={{ scale: 0.6, opacity: 0, rotate: -10 }}
         animate={{ scale: 1, opacity: 1, rotate: 0 }}
         transition={{ type: "spring", stiffness: 260, damping: 18 }}
-        className="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-white text-black shadow-[0_20px_60px_-15px_rgba(255,255,255,0.6)]"
+        className={cn("relative mx-auto grid h-16 w-16 place-items-center rounded-2xl border", ACCENTS[accent].well)}
       >
         {icon}
       </motion.div>
@@ -316,7 +320,7 @@ function Results({
             initial={{ scale: 0, rotate: -30 }}
             animate={{ scale: 1, rotate: 0 }}
             transition={{ type: "spring", delay: 0.6 }}
-            className="absolute -right-2 -top-2 grid h-11 w-11 place-items-center rounded-full bg-white text-black"
+            className="absolute -right-2 -top-2 grid h-11 w-11 place-items-center rounded-full border border-amber-300/50 bg-amber-400/20 text-amber-200 shadow-[0_0_22px_-8px_rgba(252,211,77,0.9)]"
           >
             <Trophy className="h-5 w-5" />
           </motion.div>

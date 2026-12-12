@@ -270,10 +270,6 @@ export const risk: Lesson[] = [
         ],
       },
       {
-        title: "Calculate it",
-        blocks: [{ kind: "widget", widget: "position-size" }],
-      },
-      {
         title: "The stop decides the size",
         blocks: [
           {

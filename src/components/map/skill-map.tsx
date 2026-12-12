@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, Clock, LayoutList, Lock, Map as MapIcon, Sparkles, Unlock, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LinkButton } from "@/components/ui/button";
-import { TRACK_ICONS } from "@/components/ui/icons";
+import { IconWell, TRACK_ACCENT, TRACK_ICONS, trackAccent } from "@/components/ui/icons";
 import { Accent, PageHeader, ProgressRing, Segmented } from "@/components/ui/primitives";
 import {
   DEPENDENTS,
@@ -58,7 +58,6 @@ export function SkillMap() {
             Choose your <Accent>direction</Accent>
           </>
         }
-        description="Every lesson unlocks the ones that build on it. Several paths are open at once, so follow whatever you're curious about."
         actions={
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-1.5 pr-4">
@@ -121,9 +120,9 @@ export function SkillMap() {
                     next?.id === l.id ? "border-white/40 bg-white/[0.07]" : "border-white/[0.08] bg-white/[0.02] hover:border-white/25",
                   )}
                 >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
-                    <Icon className="h-4 w-4" />
-                  </span>
+                  <IconWell accent={TRACK_ACCENT[TRACK_BY_ID[l.track].icon]} className="h-9 w-9">
+                    <Icon className="h-4 w-4" strokeWidth={2.2} />
+                  </IconWell>
                   <span className="min-w-0">
                     <span className="block truncate text-[13.5px] text-white">{l.title}</span>
                     <span className="block text-[11.5px] text-white/40">
@@ -150,7 +149,7 @@ export function SkillMap() {
               active={track === t.id}
               onClick={() => setTrack(track === t.id ? "all" : t.id)}
               label={t.title}
-              icon={<Icon className="h-3.5 w-3.5" />}
+              icon={<Icon className={cn("h-3.5 w-3.5", track === t.id ? trackAccent(t.icon).onLight : trackAccent(t.icon).text)} strokeWidth={2.2} />}
               count={`${n}/${list.length}`}
             />
           );
@@ -353,7 +352,13 @@ function MapCanvas({
                   )}
                   {s === "available" && <span className="pointer-events-none absolute -inset-px animate-pulse-ring rounded-[18px] border border-white/25" />}
                   <div className="flex items-center justify-between">
-                    <Icon className={cn("h-3.5 w-3.5", s === "completed" ? "text-black/60" : s === "locked" ? "text-white/25" : "text-white/60")} />
+                    <Icon
+                      className={cn(
+                        "h-3.5 w-3.5",
+                        s === "completed" ? trackAccent(TRACK_BY_ID[lesson.track].icon).onLight : s === "locked" ? "text-white/30" : trackAccent(TRACK_BY_ID[lesson.track].icon).text,
+                      )}
+                      strokeWidth={2.2}
+                    />
                     {s === "completed" ? (
                       <Check className="h-3.5 w-3.5" />
                     ) : s === "locked" ? (
@@ -372,7 +377,7 @@ function MapCanvas({
         </div>
       </div>
       {scale === 0.7 && cw < W * 0.7 && (
-        <div className="pointer-events-none absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-[#050505] to-transparent lg:hidden" />
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-[#020202] to-transparent lg:hidden" />
       )}
     </div>
   );
@@ -407,9 +412,9 @@ function ListView({
             className="glass edge-highlight rounded-[24px] p-5"
           >
             <div className="flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
-                <Icon className="h-4.5 w-4.5" />
-              </span>
+              <IconWell accent={TRACK_ACCENT[t.icon]}>
+                <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
+              </IconWell>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between">
                   <div className="text-[15px] font-medium">{t.title}</div>
@@ -532,8 +537,8 @@ function DetailSheet({ id, status, onClose, onSelect }: { id: string | null; sta
             className="glass-strong fixed inset-x-3 bottom-3 z-[75] max-h-[82dvh] overflow-y-auto rounded-[28px] p-6 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.95)] md:inset-x-auto md:bottom-4 md:right-4 md:top-4 md:max-h-none md:w-[420px]"
           >
             <div className="flex items-start justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[12px] text-white/70">
-                <Icon className="h-3.5 w-3.5" /> {t.title}
+              <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px]", trackAccent(t.icon).chip)}>
+                <Icon className="h-3.5 w-3.5" strokeWidth={2.2} /> {t.title}
               </span>
               <button onClick={onClose} className="rounded-full p-1.5 text-white/40 hover:text-white" aria-label="Close">
                 <X className="h-4 w-4" />

@@ -64,7 +64,6 @@ export type WidgetId =
   | "drawdown-sim"
   | "rr-visualizer"
   | "expectancy"
-  | "position-size"
   | "leverage-sim"
   | "pivot-calculator"
   | "confluence-meter"

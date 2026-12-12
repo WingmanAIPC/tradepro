@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Calculator, Dices, Gauge, Layers3, Ruler, Scale, TrendingDown } from "lucide-react";
+import { Calculator, Dices, Gauge, Layers3, Ruler, TrendingDown } from "lucide-react";
 import { useMemo, useState } from "react";
 import { classicPivots } from "@/lib/market/indicators";
 import { cn, formatMoney, seeded } from "@/lib/utils";
@@ -63,91 +63,6 @@ export function PipCalculator() {
           <Stat label="1 pip =" value={formatMoney(pipValue)} />
           <Stat label={`${pips} pips =`} value={formatMoney(pipValue * pips)} tone="inverse" />
         </div>
-      </div>
-    </WidgetFrame>
-  );
-}
-
-/* ───────────────────────── position size ───────────────────────── */
-
-export function PositionSize() {
-  const [mode, setMode] = useState<"stocks" | "forex">("stocks");
-  const [account, setAccount] = useState(10000);
-  const [riskPct, setRiskPct] = useState(1);
-  const [entry, setEntry] = useState(50);
-  const [stop, setStop] = useState(48.5);
-  const [stopPips, setStopPips] = useState(50);
-  const [pipPerLot, setPipPerLot] = useState(10);
-  const risk = (account * riskPct) / 100;
-  const perShare = Math.abs(entry - stop);
-  const shares = perShare > 0 ? Math.floor(risk / perShare) : 0;
-  const value = shares * entry;
-  const lots = stopPips > 0 && pipPerLot > 0 ? risk / (stopPips * pipPerLot) : 0;
-  return (
-    <WidgetFrame
-      title="Position size calculator"
-      subtitle="Size every trade so a stop-out costs exactly your planned risk"
-      icon={<Scale className="h-4 w-4" />}
-    >
-      <div className="space-y-4">
-        <Chips
-          options={[
-            { value: "stocks", label: "Stocks / crypto" },
-            { value: "forex", label: "Forex" },
-          ]}
-          value={mode}
-          onChange={setMode}
-        />
-        <div className="grid gap-3 sm:grid-cols-2">
-          <NumberField label="Account balance" prefix="$" value={account} onChange={setAccount} />
-          <Slider
-            label="Risk per trade"
-            value={riskPct}
-            min={0.25}
-            max={3}
-            step={0.25}
-            onChange={setRiskPct}
-            format={(v) => `${v}%`}
-            className="self-end pb-1"
-          />
-        </div>
-        {mode === "stocks" ? (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <NumberField label="Entry price" prefix="$" value={entry} onChange={setEntry} />
-            <NumberField label="Stop-loss price" prefix="$" value={stop} onChange={setStop} />
-          </div>
-        ) : (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <NumberField label="Stop distance" suffix="pips" value={stopPips} onChange={setStopPips} />
-            <NumberField label="Pip value per standard lot" prefix="$" value={pipPerLot} onChange={setPipPerLot} />
-          </div>
-        )}
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          <Stat label="Max loss" value={formatMoney(risk)} hint={`${riskPct}% of account`} />
-          {mode === "stocks" ? (
-            <>
-              <Stat label="Risk / share" value={formatMoney(perShare)} />
-              <Stat
-                label="Position value"
-                value={formatMoney(value, { decimals: 0 })}
-                hint={`${num((value / account) * 100, 1)}% of account`}
-                tone={value > account ? "warn" : "default"}
-              />
-              <Stat label="Buy" value={`${num(shares, 0)} shares`} tone="inverse" />
-            </>
-          ) : (
-            <>
-              <Stat label="Mini lots" value={num(lots * 10, 2)} />
-              <Stat label="Micro lots" value={num(lots * 100, 1)} />
-              <Stat label="Standard lots" value={num(lots, 2)} tone="inverse" />
-            </>
-          )}
-        </div>
-        {mode === "stocks" && value > account && (
-          <p className="text-[12.5px] text-warn/90">
-            This position is bigger than your account, so it would need margin. Consider a wider stop with fewer shares, or skip it.
-          </p>
-        )}
       </div>
     </WidgetFrame>
   );

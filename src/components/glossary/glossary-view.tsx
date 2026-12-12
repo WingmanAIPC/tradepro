@@ -42,10 +42,9 @@ export function GlossaryView() {
             Speak the <Accent>language</Accent>
           </>
         }
-        description={`${GLOSSARY.length} trading terms in plain English, each linked to the lesson that teaches it.`}
       />
 
-      <div className="sticky top-14 z-20 -mx-4 space-y-3 bg-[#050505]/80 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:top-0 lg:mx-0 lg:rounded-2xl lg:px-0">
+      <div className="sticky top-14 z-20 -mx-4 space-y-3 bg-[#020202]/80 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:top-0 lg:mx-0 lg:rounded-2xl lg:px-0">
         <div className="relative">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/35" />
           <input

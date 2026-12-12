@@ -13,7 +13,6 @@ import {
   Lock,
   Map as MapIcon,
   MoreHorizontal,
-  NotebookPen,
   Search,
   Settings,
   X,
@@ -21,6 +20,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Brand, BrandMark } from "@/components/ui/brand";
+import { ACCENTS, type AccentName } from "@/components/ui/icons";
 import { Kbd } from "@/components/ui/primitives";
 import { levelFor, streakFrom, useHydrated, useStore } from "@/lib/store";
 import { useToday } from "@/lib/hooks";
@@ -28,15 +28,14 @@ import { lockApp } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import { CommandPalette } from "./command-palette";
 
-export const NAV: { href: string; label: string; icon: LucideIcon; match?: (p: string) => boolean }[] = [
-  { href: "/", label: "Dashboard", icon: LayoutGrid, match: (p) => p === "/" },
-  { href: "/map", label: "Learning Map", icon: MapIcon, match: (p) => p.startsWith("/map") || p.startsWith("/learn") },
-  { href: "/charts", label: "Live Charts", icon: CandlestickChart },
-  { href: "/practice", label: "Practice", icon: Gamepad2 },
-  { href: "/tools", label: "Tools", icon: Calculator },
-  { href: "/journal", label: "Journal", icon: NotebookPen },
-  { href: "/glossary", label: "Glossary", icon: BookOpen },
-  { href: "/settings", label: "Settings", icon: Settings },
+export const NAV: { href: string; label: string; icon: LucideIcon; accent: AccentName; match?: (p: string) => boolean }[] = [
+  { href: "/", label: "Dashboard", icon: LayoutGrid, accent: "sky", match: (p) => p === "/" },
+  { href: "/map", label: "Learning Map", icon: MapIcon, accent: "violet", match: (p) => p.startsWith("/map") || p.startsWith("/learn") },
+  { href: "/charts", label: "Live Charts", icon: CandlestickChart, accent: "emerald" },
+  { href: "/practice", label: "Practice", icon: Gamepad2, accent: "amber" },
+  { href: "/tools", label: "Tools", icon: Calculator, accent: "cyan" },
+  { href: "/glossary", label: "Glossary", icon: BookOpen, accent: "rose" },
+  { href: "/settings", label: "Settings", icon: Settings, accent: "fuchsia" },
 ];
 
 const MOBILE = ["/", "/map", "/charts", "/practice"];
@@ -64,7 +63,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* ───────── desktop sidebar ───────── */}
       <aside
         style={{ viewTransitionName: "app-sidebar" }}
-        className="fixed inset-y-0 left-0 z-40 hidden w-[252px] flex-col border-r border-white/[0.06] bg-black/40 px-4 pb-5 pt-6 backdrop-blur-2xl lg:flex"
+        className="fixed inset-y-0 left-0 z-40 hidden w-[252px] flex-col border-r border-white/[0.08] bg-black/75 px-4 pb-5 pt-6 backdrop-blur-2xl lg:flex"
       >
         <Link href="/" className="mb-7 px-2">
           <Brand />
@@ -95,12 +94,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {active && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-xl bg-white shadow-[0_8px_30px_-8px_rgba(255,255,255,0.45)]"
+                    className="absolute inset-0 rounded-xl bg-white shadow-[0_10px_36px_-8px_rgba(255,255,255,0.72)]"
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
                   />
                 )}
                 {!active && <span className="absolute inset-0 rounded-xl bg-white/0 transition-colors duration-300 group-hover:bg-white/[0.04]" />}
-                <Icon className="relative h-[17px] w-[17px]" strokeWidth={active ? 2.2 : 1.8} />
+                <Icon className={cn("relative h-[17px] w-[17px]", active ? "text-black" : ACCENTS[item.accent].text)} strokeWidth={2.2} />
                 <span className="relative font-medium tracking-[-0.01em]">{item.label}</span>
               </Link>
             );
@@ -167,12 +166,12 @@ export function AppShell({ children }: { children: ReactNode }) {
               {active && (
                 <motion.span
                   layoutId="mobile-pill"
-                  className="absolute inset-0 rounded-2xl bg-white"
+                  className="absolute inset-0 rounded-2xl bg-white shadow-[0_8px_24px_-8px_rgba(255,255,255,0.7)]"
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               )}
-              <Icon className={cn("relative h-[18px] w-[18px]", active ? "text-black" : "text-white/55")} />
-              <span className={cn("relative text-[10px] font-medium", active ? "text-black" : "text-white/45")}>{item.label.split(" ").pop()}</span>
+              <Icon className={cn("relative h-[18px] w-[18px]", active ? "text-black" : ACCENTS[item.accent].text)} strokeWidth={2.2} />
+              <span className={cn("relative text-[10px] font-medium", active ? "text-black" : "text-white/75")}>{item.label.split(" ").pop()}</span>
             </Link>
           );
         })}
@@ -203,14 +202,14 @@ function LevelCard() {
       <div className="flex items-center justify-between">
         <div className="text-[11px] uppercase tracking-[0.16em] text-white/40">Level {hydrated ? lvl.level : "–"}</div>
         <div className="flex items-center gap-1 text-[12px] text-white/70">
-          <Flame className={cn("h-3.5 w-3.5", streak > 0 ? "text-white" : "text-white/30")} />
+          <Flame className={cn("h-3.5 w-3.5", streak > 0 ? "text-amber-300" : "text-white/30")} />
           <span className="font-mono">{hydrated ? streak : 0}</span>
         </div>
       </div>
       <div className="mt-1 text-[14px] font-medium tracking-[-0.01em]">{hydrated ? lvl.name : "…"}</div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
         <motion.div
-          className="h-full rounded-full bg-white"
+          className="h-full rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.7)]"
           initial={{ width: 0 }}
           animate={{ width: `${hydrated ? Math.max(3, lvl.progress * 100) : 0}%` }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
@@ -276,7 +275,7 @@ function MoreSheet({ open, onClose, path }: { open: boolean; onClose: () => void
                       active ? "border-white bg-white text-black" : "border-white/[0.07] bg-white/[0.02] text-white/75",
                     )}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className={cn("h-4 w-4", active ? "text-black" : ACCENTS[item.accent].text)} strokeWidth={2.2} />
                     {item.label}
                   </Link>
                 );

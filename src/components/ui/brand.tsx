@@ -3,15 +3,15 @@ import { cn } from "@/lib/utils";
 export function BrandMark({ className, size = 28 }: { className?: string; size?: number }) {
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} className={cn("shrink-0", className)} aria-hidden>
-      <rect width="64" height="64" rx="16" fill="#0a0a0a" />
-      <rect x="0.5" y="0.5" width="63" height="63" rx="15.5" fill="none" stroke="#fff" strokeOpacity="0.18" />
-      <g fill="#fff">
-        <rect x="18" y="26" width="1.6" height="24" rx="0.8" opacity="0.4" />
-        <rect x="15.3" y="32" width="7" height="13" rx="1.6" opacity="0.4" />
-        <rect x="31.2" y="17" width="1.6" height="27" rx="0.8" opacity="0.7" />
-        <rect x="28.5" y="22" width="7" height="16" rx="1.6" opacity="0.7" />
-        <rect x="44.4" y="9" width="1.6" height="27" rx="0.8" />
-        <rect x="41.7" y="13" width="7" height="17" rx="1.6" />
+      <rect width="64" height="64" rx="16" fill="#050505" />
+      <rect x="0.5" y="0.5" width="63" height="63" rx="15.5" fill="none" stroke="#fff" strokeOpacity="0.28" />
+      <g>
+        <rect x="18" y="26" width="1.6" height="24" rx="0.8" fill="#ffb4b4" />
+        <rect x="15.3" y="32" width="7" height="13" rx="1.6" fill="#ffb4b4" />
+        <rect x="31.2" y="17" width="1.6" height="27" rx="0.8" fill="#ffffff" />
+        <rect x="28.5" y="22" width="7" height="16" rx="1.6" fill="#ffffff" />
+        <rect x="44.4" y="9" width="1.6" height="27" rx="0.8" fill="#9cf0c4" />
+        <rect x="41.7" y="13" width="7" height="17" rx="1.6" fill="#9cf0c4" />
       </g>
     </svg>
   );

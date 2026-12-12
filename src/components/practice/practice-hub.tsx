@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, Calculator, Crosshair, History, NotebookPen, ScanSearch } from "lucide-react";
+import { ArrowRight, Calculator, Crosshair, History, ScanSearch } from "lucide-react";
 import { ChartSvg } from "@/components/lesson/figure";
+import { IconWell, type AccentName } from "@/components/ui/icons";
 import { Accent, PageHeader } from "@/components/ui/primitives";
 import { makeLevelRound, makePattern } from "@/lib/practice/generators";
 import { randomWalk } from "@/lib/market/synthetic";
@@ -25,6 +26,7 @@ export function PracticeHub() {
     {
       href: "/practice/replay",
       icon: History,
+      accent: "cyan" as AccentName,
       title: "Replay trainer",
       text: "Get dropped into real market history with the future hidden. Take trades with a planned stop and target, then step forward bar by bar.",
       tag: "Real data",
@@ -42,6 +44,7 @@ export function PracticeHub() {
     {
       href: "/practice/patterns",
       icon: ScanSearch,
+      accent: "violet" as AccentName,
       title: "Pattern trainer",
       text: "Ten generated charts per run. Name the candlestick or chart pattern in the box.",
       tag: "10 rounds",
@@ -51,6 +54,7 @@ export function PracticeHub() {
     {
       href: "/practice/levels",
       icon: Crosshair,
+      accent: "rose" as AccentName,
       title: "Level spotter",
       text: "Find the hidden support or resistance level. Closer means more points.",
       tag: "5 rounds",
@@ -68,7 +72,6 @@ export function PracticeHub() {
             Reps make <Accent>readers</Accent>
           </>
         }
-        description="Knowledge turns into skill through repetition. Train your eyes on patterns and levels, then put it together trading real history."
       />
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -94,9 +97,9 @@ export function PracticeHub() {
               <div className="relative flex flex-col justify-between gap-6 p-6 md:p-7">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-black shadow-[0_10px_30px_-10px_rgba(255,255,255,0.6)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
-                      <g.icon className="h-5 w-5" />
-                    </span>
+                    <IconWell accent={g.accent} className="h-11 w-11 rounded-2xl transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
+                      <g.icon className="h-5 w-5" strokeWidth={2.2} />
+                    </IconWell>
                     <span className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-white/50">{g.tag}</span>
                   </div>
                   <h2 className="mt-5 text-[26px] font-medium tracking-[-0.03em]">{g.title}</h2>
@@ -125,28 +128,21 @@ export function PracticeHub() {
         ))}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {[
-          { href: "/tools", icon: Calculator, title: "Trading tools", text: "Position size, pips, pivots, risk-reward and more" },
-          { href: "/journal", icon: NotebookPen, title: "Trade journal", text: "Log trades, run the pre-trade ritual, track your R" },
-        ].map((x, i) => (
-          <motion.div key={x.href} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + i * 0.06, duration: 0.7, ease }}>
-            <Link
-              href={x.href}
-              className="group flex items-center gap-4 rounded-[22px] border border-white/[0.07] bg-white/[0.02] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
-            >
-              <span className="grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-white/[0.04]">
-                <x.icon className="h-5 w-5" />
-              </span>
-              <span className="flex-1">
-                <span className="block text-[15px] font-medium">{x.title}</span>
-                <span className="block text-[12.5px] text-white/45">{x.text}</span>
-              </span>
-              <ArrowRight className="h-4 w-4 text-white/30 transition-transform group-hover:translate-x-1 group-hover:text-white" />
-            </Link>
-          </motion.div>
-        ))}
-      </div>
+      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.7, ease }}>
+        <Link
+          href="/tools"
+          className="group flex items-center gap-4 rounded-[22px] border border-white/[0.07] bg-white/[0.02] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
+        >
+          <IconWell accent="cyan" className="h-11 w-11 rounded-2xl">
+            <Calculator className="h-5 w-5" strokeWidth={2.2} />
+          </IconWell>
+          <span className="flex-1">
+            <span className="block text-[15px] font-medium">Trading tools</span>
+            <span className="block text-[12.5px] text-white/55">Pips, pivots, risk-reward and more</span>
+          </span>
+          <ArrowRight className="h-4 w-4 text-white/50 transition-transform group-hover:translate-x-1 group-hover:text-white" />
+        </Link>
+      </motion.div>
     </div>
   );
 }
